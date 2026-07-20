@@ -7,5 +7,5 @@ function mkcd() {
 }
 function cdrm() {
     local dir="$(pwd)"
-    cd .. && rm -rf "$dir"
+    cd .. && rm -r "$dir"
 }
