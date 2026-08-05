@@ -17,7 +17,13 @@ My current zsh configuration on macOS.
 
 * "mkcd" ("mkdir" + "cd") command to create and change to that directory;
 
-* "cdrm" ("cd .." + "rm -r") command to go up on one directory and remove the directory you've just left.
+* "cdrm" ("cd .." + "rm -r") command to go up on one directory and remove the directory you've just left;
+
+* "cd ..." command to go up by two directories;
+
+* "cd ...." command to go up by three directories;
+
+* "cd ..... " command to go up by four directories.
 
 <br>
 

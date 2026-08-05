@@ -11,12 +11,6 @@ function cdrm() {
     local dir="$(pwd)"
     cd .. && rm -r "$dir"
 }
-function "cd ..."() {
-    cd ../..
-}
-function "cd ...."() {
-    cd ../../..
-}
 cd() {
     case "$1" in
         ...)
