@@ -1,7 +1,11 @@
+function fix_cursor() {
+  echo -ne '\e[6 q'
+}
+precmd_functions+=(fix_cursor)
 eval "$(starship init zsh)"
-eval "$(direnv hook zsh)"
 alias git='LANG=en_US.UTF-8 git'
 export COLORTERM=truecolor
+setopt interactivecomments
 bindkey '^[[1;3D' backward-word
 bindkey '^[[1;3C' forward-word
 function mkcd() {
@@ -9,7 +13,15 @@ function mkcd() {
 }
 function cdrm() {
     local dir="$(pwd)"
-    cd .. && rm -r "$dir"
+
+    printf 'Permanently delete "%s"? [y/N] ' "$dir"
+    read -r answer
+
+    if [[ "$answer" == [yY] ]]; then
+        cd .. && rm -r -- "$dir"
+    else
+        echo "Cancelled."
+    fi
 }
 cd() {
     case "$1" in
@@ -21,6 +33,9 @@ cd() {
             ;;
         .....)
             builtin cd ../../../..
+            ;;
+        ......)
+            builtin cd ../../../../..
             ;;
         *)
             builtin cd "$@"
