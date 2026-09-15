@@ -9,8 +9,6 @@ My current zsh configuration on macOS.
 
 * Initialize Starship;
 
-* Initialize direnv;
-
 * Set Git output in english;
 
 * Bind "⌥ + backspace" to delete word-by-word;
@@ -24,6 +22,8 @@ My current zsh configuration on macOS.
 * "cd ...." command to go up by three directories;
 
 * "cd ..... " command to go up by four directories.
+
+* Use Neovim Remote (nvr) inside Neovim terminals, allowing nvim <file> to open files in the existing Neovim instance instead of starting a new one.
 
 <br>
 

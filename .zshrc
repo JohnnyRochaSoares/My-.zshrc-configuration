@@ -42,3 +42,14 @@ cd() {
             ;;
     esac
 }
+if [[ -n "$NVIM" ]] && command -v nvr >/dev/null 2>&1; then
+    nvim() {
+        if (( $# == 0 )); then
+            command nvim
+            return
+        fi
+
+        nvr -l "$@" && exit
+    }
+fi
+
